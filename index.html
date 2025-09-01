@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>SORTEO DE AMIGO SECRETO CONSORCIO RF 2025</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0px 8px 25px rgba(0,0,0,0.15);
+      max-width: 600px;
+      width: 90%;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 12px;
+      width: 80%;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    button {
+      padding: 12px 25px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #21618c;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #e74c3c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎁 SORTEO DE AMIGO SECRETO CONSORCIO RF 2025</h1>
+    <p>Ingresa tu nombre <b>tal como aparece en la lista</b> para conocer tu pareja:</p>
+    <input type="text" id="nombre" placeholder="Ej: MARIA VICTORIA MORALES GUZMAN">
+    <br>
+    <button onclick="buscarPareja()">Ver mi pareja</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    // Lista de participantes
+    const participantes = [
+      "MARIA VICTORIA MORALES GUZMAN","ROBERTO CARLOS ROA COTES","ADRIANA MARIA AGUIRRE PALACIO","MARIA JULIANA DUQUE","KELLY ALEXANDRA HODEG DURANGO","ANDRES MOLINA MENDOZA","JOHANNA GRISALES RIOS","KAREN ANDREA MOLINA GRISALES","CARLINA DE JESUS DOMINGUEZ BATISTA","ANGELICA MARIA LATORRE CARRILLO","LUIS HERNANDO CARVAJAL GUZMAN","JORGE ALEXANDER GARCIA CARDENAS","LUISA FERNANDA ALZATE BETANCUR","SANDY ROSA STEER LARA","YULY PAOLA FELICIANO MOLANO","DIANA SOFIA GOMEZ MONTAÑO","ELIZABETH ROJAS MURGAS","DEISY JOHANNA MUÑOZ GUTIERREZ","YULIKA ALANA DAZA JIMENEZ","ALBA LOREN VIOLA CORRALES","ANA MILENA PADILLA NEGRETE","CATALINA BELTRAN FERNANDEZ","DIANA MARLEN LEAL GARCIA","ERIKA PAOLA ZAMBRANO OROZCO","FANNY ESTELA CARDOZO LANCHEROS","LEIDY DAYANA JAIMES CABALLERO","LORENA LASPRILLA HINCAPIE","LUZ ANGELICA PUENTES RODRIGUEZ","MARTHA ISABEL PARRA ROMERO","SILVIA JULIANA ZAMBRANO FERNANDEZ","VIVIANA GUTIERREZ GIRALDO","CRISTIAN JAVIER RODRIGUEZ RIAÑO","JONATHAN ARTURO ORTIZ SILVA","BLANCA LILIANA ROJAS JURADO","CESAR AUGUSTO GOMEZ REYES","JAVIER ANDRES ORDOÑEZ SARRIA","JOSE LUIS GIL FERNANDEZ","LUZ MERY ANGEL RICARDO","MARILUZ OLAYA BERMUDEZ","ALBA ROSA PINZON CARREÑO","YORYANI LEON LADINO","CINTIA LUCIA GONZALEZ RUIZ","GLADYS MERCEDES LOZANO RODRIGUEZ","MARIA FERNANDA GARZON VASQUEZ","HUGO ARMANDO ESPITALETA BARRIOS","CAROLINA RODRIGUEZ PLATA","DIANA MARIA MONTAÑEZ VARGAS","GREY MILENA MOSQUERA MARTINEZ","JAIRO ALFONSO FRAGOZO COTES","SINDY MILENA DIAZ CUCAITA","MARIA PAULA RIOS ARIZA","MARIA FERNANDA LUNA SANTOS","MARIA GABRIELA ESTEBAN JIMENEZ","MARIAJOSE MOSQUERA MARTINEZ","MARIA ALEJANDRA GOMEZ VILLALOBOS","IVAN ANDRES VARGAS GUTIERREZ","NESTOR ALFONSO MEDINA LEON","CRISTHIAN ROLANDO LOPEZ CASTILLO","CAROLINA ALEJANDRA ABRIL PEÑARANDA","PAOLA CAROLINA SEPULVEDA PINILLA","NUBIA MARCELA REYES REYES","YULY ANDREA BUENO RAMIREZ","ZILDA VIANET SABALZA GARCES","FRANK MANUEL MOSQUERA MONTECRISTO","ALEJANDRA SANCHEZ CORREA","MARIA ROSA GUEVARA VENCE","YULY KATHERINE BENAVIDES ARTEAGA","ANGIE VIVIANA ESPITIA SOTELO","ANDREA URRUTIA CASTAÑEDA","DURVIS MARIA LACOUTURE VEGA","JAIME ALFONSO GECHEN ROJAS","YENNY ESPERANZA LOPEZ PEDROZA","EDUIN AMILCAR GONZALEZ CAMACHO","MERCEDES RAQUEL PERINAN TIRADO","JHON FELIPE GUZMAN CARDONA","KEPLER ENRIQUE LOPEZ CASTEBLANCO"
+    ];
+
+    // Mezclar array (algoritmo Fisher-Yates)
+    function mezclar(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    // Generar parejas al cargar
+    const parejas = [];
+    const barajados = mezclar([...participantes]);
+    for (let i = 0; i < barajados.length; i += 2) {
+      parejas.push([barajados[i], barajados[i+1]]);
+    }
+
+    // Buscar pareja
+    function buscarPareja() {
+      const nombre = document.getElementById("nombre").value.trim().toUpperCase();
+      const resultado = document.getElementById("resultado");
+
+      if (!participantes.includes(nombre)) {
+        resultado.innerText = "⚠️ Tu nombre no está en la lista o no coincide exactamente.";
+        return;
+      }
+
+      for (let [a, b] of parejas) {
+        if (a === nombre) {
+          resultado.innerText = `🎉 Tu pareja es 👉 ${b}`;
+          return;
+        }
+        if (b === nombre) {
+          resultado.innerText = `🎉 Tu pareja es 👉 ${a}`;
+          return;
+        }
+      }
+    }
+  </script>
+</body>
+</html>
+
